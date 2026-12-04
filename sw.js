@@ -1,0 +1,10 @@
+/* Funda Mzansi offline shell. Data-light: app shell cached; API calls never cached. */
+var CACHE='funda-mzansi-202612040323';var SHELL=['./','index.html','offline.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-180.png','vendor/supabase.js?v=202612040323'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==CACHE}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u;try{u=new URL(r.url)}catch(x){return}
+ if(u.hostname==='unpkg.com'){e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){var c=res.clone();caches.open(CACHE).then(function(ca){ca.put(r,c)});return res})}));return}
+ if(u.origin!==self.location.origin)return;
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(function(res){var c=res.clone();caches.open(CACHE).then(function(ca){ca.put('index.html',c)});return res}).catch(function(){return caches.match('index.html').then(function(h){return h||caches.match('offline.html')})}));return}
+ e.respondWith(caches.match(r).then(function(h){return h||fetch(r).then(function(res){if(res.ok){var c=res.clone();caches.open(CACHE).then(function(ca){ca.put(r,c)})}return res})}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(function(cs){for(var i=0;i<cs.length;i++){if('focus' in cs[i]){cs[i].navigate('./#admit');return cs[i].focus()}}return self.clients.openWindow('./#admit')}))});

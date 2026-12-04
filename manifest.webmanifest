@@ -1,0 +1,115 @@
+{
+ "id": "/",
+ "name": "Funda Mzansi",
+ "short_name": "Funda Mzansi",
+ "description": "Free, data-light study help, study groups, bursaries and next steps for South African students",
+ "lang": "en-ZA",
+ "dir": "ltr",
+ "start_url": "./?source=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FFFBF3",
+ "theme_color": "#00875A",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Study groups",
+   "url": "./#groups",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Bursaries & NSFAS",
+   "url": "./#finder",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "APS calculator",
+   "url": "./#uni",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "School admissions",
+   "url": "./#admit",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shot-home.png",
+   "sizes": "540x1170",
+   "type": "image/png",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-groups.png",
+   "sizes": "540x1170",
+   "type": "image/png",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-finder.png",
+   "sizes": "540x1170",
+   "type": "image/png",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "shot-admit.png",
+   "sizes": "540x1170",
+   "type": "image/png",
+   "form_factor": "narrow"
+  }
+ ]
+}
