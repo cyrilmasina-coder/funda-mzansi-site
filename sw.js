@@ -1,5 +1,5 @@
 /* Funda Mzansi offline shell. Data-light: app shell cached; API calls never cached. */
-var CACHE='funda-mzansi-202612040403';var SHELL=['./','index.html','offline.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-180.png','vendor/supabase.js?v=202612040403'];
+var CACHE='funda-mzansi-202612040434';var SHELL=['./','index.html','offline.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-180.png','vendor/supabase.js?v=202612040434'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==CACHE}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u;try{u=new URL(r.url)}catch(x){return}
